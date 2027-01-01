@@ -1,0 +1,19 @@
+[project]
+name = "ghl-two-clinic-followup"
+version = "0.1.0"
+description = "GoHighLevel setup for two clinic locations: audit, Discovery Session follow-up, lead routing, per-clinic reporting"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B904", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

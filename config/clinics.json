@@ -1,0 +1,50 @@
+{
+  "_note": "One GoHighLevel sub-account, two clinics. Every id below is a placeholder: swap in the real pipeline, stage, calendar and workflow ids from the account.",
+  "timezone": "America/New_York",
+  "send_window": {"start_hour": 9, "end_hour": 19, "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]},
+  "clinics": {
+    "dayton": {
+      "name": "Dayton Hair Loss Clinic",
+      "tag": "clinic-dayton",
+      "zip_prefixes": ["453", "454"],
+      "aliases": ["dayton", "dayton oh", "dtn", "kettering", "beavercreek", "centerville"],
+      "address": "[Dayton clinic street address]",
+      "booking_link": "https://example.com/book/dayton-consultation",
+      "pipeline_id": "PIPELINE_DAYTON",
+      "stages": {"new_lead": "STAGE_D_NEW", "discovery_booked": "STAGE_D_DS", "consult_booked": "STAGE_D_CONSULT", "patient": "STAGE_D_PATIENT"},
+      "calendars": {"discovery_session": "CAL_D_DISCOVERY", "comprehensive_consultation": "CAL_D_CONSULT"},
+      "workflows": {"ds_no_consult": "WF_D_DS_FOLLOWUP", "reengage": "WF_D_REENGAGE"}
+    },
+    "cincinnati": {
+      "name": "Cincinnati Hair Loss Clinic",
+      "tag": "clinic-cincinnati",
+      "zip_prefixes": ["450", "451", "452"],
+      "aliases": ["cincinnati", "cincy", "cinci", "cincinatti", "cinn", "mason", "west chester"],
+      "address": "[Cincinnati clinic street address]",
+      "booking_link": "https://example.com/book/cincinnati-consultation",
+      "pipeline_id": "PIPELINE_CINCINNATI",
+      "stages": {"new_lead": "STAGE_C_NEW", "discovery_booked": "STAGE_C_DS", "consult_booked": "STAGE_C_CONSULT", "patient": "STAGE_C_PATIENT"},
+      "calendars": {"discovery_session": "CAL_C_DISCOVERY", "comprehensive_consultation": "CAL_C_CONSULT"},
+      "workflows": {"ds_no_consult": "WF_C_DS_FOLLOWUP", "reengage": "WF_C_REENGAGE"}
+    }
+  },
+  "ds_followup": {
+    "max_days_since_discovery": 60,
+    "steps": [
+      {"day": 1, "channel": "sms", "template": "ds_sms_1"},
+      {"day": 2, "channel": "email", "template": "ds_email_1"},
+      {"day": 4, "channel": "sms", "template": "ds_sms_2"},
+      {"day": 7, "channel": "email", "template": "ds_email_2"},
+      {"day": 14, "channel": "sms", "template": "ds_sms_3"}
+    ]
+  },
+  "reengage": {
+    "inactive_days": 45,
+    "max_lead_age_days": 540,
+    "steps": [
+      {"day": 0, "channel": "email", "template": "re_email_1"},
+      {"day": 3, "channel": "sms", "template": "re_sms_1"},
+      {"day": 10, "channel": "email", "template": "re_email_2"}
+    ]
+  }
+}
